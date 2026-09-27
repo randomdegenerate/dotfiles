@@ -24,6 +24,10 @@
             zig
             rustc
 
+            #LaTeX
+            texliveFull
+            zathura
+
             #language server (just for configuration)
             lua-language-server
             nixd

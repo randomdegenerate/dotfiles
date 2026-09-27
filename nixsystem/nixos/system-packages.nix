@@ -80,9 +80,9 @@
             # misc tui
             cava evtest ani-cli rmpc fastfetch
 
-            #terminals
+            # terminals
             ghostty
-
+            # discord
             vesktop
     ];
 

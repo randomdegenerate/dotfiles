@@ -6,6 +6,7 @@ vim.pack.add({
     { src = "https://github.com/bluz71/vim-moonfly-colors" },
     { src = "https://github.com/nyoom-engineering/oxocarbon.nvim" },
     { src = "https://github.com/metalelf0/black-metal-theme-neovim" },
+    { src = "https://codeberg.org/jthvai/lavender.nvim" },
     --
     { src = "https://github.com/neovim/nvim-lspconfig" },
     { src = "https://github.com/L3MON4D3/LuaSnip" },
@@ -21,15 +22,16 @@ vim.pack.add({
     { src = "https://github.com/norcalli/nvim-colorizer.lua" },
     { src = "https://github.com/mfussenegger/nvim-dap" },
     { src = "https://github.com/xiyaowong/transparent.nvim" },
-    { src = "https://codeberg.org/jthvai/lavender.nvim" },
     { src = "https://github.com/brianhuster/live-preview.nvim" },
+    { src = "https://github.com/lervag/vimtex"},
 })
 
 -- THEMES
 -- catppuccin-macchiato/mocha
 -- nightfly
 -- captppuccin-nvim
-vim.cmd("colorscheme lavender")
+-- lavender
+vim.cmd("colorscheme catppuccin-mocha")
 
 require('transparent').setup({})
 
@@ -41,6 +43,10 @@ require('lualine').setup {
 
 require('oil').setup()
 require('colorizer').setup()
+
+-- vimtex
+vim.g.vimtex_view_method = "zathura"
+
 -- only required if you want custom settings
 -- require('render-markdown').setup({})
 
