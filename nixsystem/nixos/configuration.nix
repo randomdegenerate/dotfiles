@@ -16,6 +16,7 @@ in
       ./system-packages.nix
       ./users.nix
       ./fish.nix
+      #./remote.nix
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
     ];
