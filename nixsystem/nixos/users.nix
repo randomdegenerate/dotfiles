@@ -19,18 +19,25 @@
             jdk
             nodejs_24
             lua
-            python3
             typescript
             zig
             rustc
+            cargo
 
+            # python
+            uv
+            python3
             #LaTeX
             texliveFull
-            zathura
+            (pkgs.zathura.override {
+                plugins = with pkgs.zathuraPkgs; [ zathura_pdf_mupdf zathura_cb ];
+            })
+            pandoc
 
-            #language server (just for configuration)
+            #language servers
             lua-language-server
             nixd
+            jdt-language-server
 
             # dev tools
             netcat-gnu
@@ -48,6 +55,10 @@
             ungoogled-chromium
             mysql-workbench
             eclipses.eclipse-java
+            zed-editor
+
+            # remote desktop interface
+            remmina
 
             # -----------------------------------
 
@@ -60,6 +71,7 @@
             vscodium
             spotify
             planify
+            helix
             (prismlauncher.override {
             # Add binary required by some mod
             additionalPrograms = [ ffmpeg ];

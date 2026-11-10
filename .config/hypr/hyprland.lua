@@ -57,7 +57,7 @@ hl.config({
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 hl.monitor({
     output   = "DP-1",
-    mode     = "2560x1440@165",
+    mode     = "2560x1440@180",
     position = "1920x0",
     scale    = "auto",
 })

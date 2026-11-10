@@ -79,6 +79,7 @@
             libsecret psmisc playerctl zenity mpd unzip zip usbutils stow curl
             # misc tui
             cava evtest ani-cli rmpc fastfetch
+            gparted-full
 
             # terminals
             ghostty

@@ -11,7 +11,12 @@ if lsp_servers then
 end
 
 -- lsp "required" to live
-vim.lsp.enable({"lua_ls","nixd"})
+vim.lsp.enable({
+    "lua_ls",
+    "nixd",
+    "jdtls",
+    "clangd",
+})
 
 vim.diagnostic.config({
     underline = true,

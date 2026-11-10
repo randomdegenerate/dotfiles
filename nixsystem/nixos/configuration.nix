@@ -21,7 +21,12 @@ in
     ];
     # enable experimentla features for dev stuff
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+      allowUnfree = true;
+      problems.handlers = {
+             "gtk+".broken = "warn"; # or "ignore"
+      };
+  };
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -44,7 +49,7 @@ in
   # Use the systemd-boot EFI boot loader.
   # now limine
   boot = {
-	  loader.limine.enable = true;
+	  loader.systemd-boot.enable = true;
 	  loader.efi.canTouchEfiVariables = true;
 	  kernelModules = [ "v4l2loopback" "uinput" ];
 	  extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
