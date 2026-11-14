@@ -5,6 +5,8 @@ window-decoration = server
 
 keybind = ctrl+d=new_split:right
 
-font-family = "jetBrainsMono Nerd Font"
-font-size = 16
+#font-family = "jetBrainsMono Nerd Font"
+
+font-family = "Iosevka"
+font-size = 24
 

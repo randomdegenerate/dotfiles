@@ -20,6 +20,10 @@
             # pdf viewing
             pdf="zathura --fork";
             mdview="pandoc $argv -o view.pdf && zathura --fork view.pdf -d1;";
+
+            # lockin vim config 
+            vi="NVIM_APPNAME=clean-nvim nvim";
+
 		};
 	};
 

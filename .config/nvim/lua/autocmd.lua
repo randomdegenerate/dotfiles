@@ -7,27 +7,6 @@ vim.api.nvim_create_autocmd('TermOpen', {
 })
 
 
--- Restore cursor to file position in previous editing session
-vim.api.nvim_create_autocmd("BufReadPost", {
-    callback = function(args)
-        local mark = vim.api.nvim_buf_get_mark(args.buf, '"')
-        local line_count = vim.api.nvim_buf_line_count(args.buf)
-        if mark[1] > 0 and mark[1] <= line_count then
-            vim.cmd('normal! g`"zz')
-        end
-    end,
-})
-
-
--- removes trailing whitespace on save
-vim.api.nvim_create_autocmd("BufWritePre", {
-    callback = function()
-        local save_cursor = vim.fn.getpos(".")
-        vim.cmd([[%s/\s\+$//e]])
-        vim.fn.setpos(".", save_cursor)
-    end,
-})
-
 -- highlights yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function()
