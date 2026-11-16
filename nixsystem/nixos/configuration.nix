@@ -1,13 +1,5 @@
 { inputs, lib, config, pkgs, ... }:
-with lib; let
-  hyprPluginPkgs = inputs.hyprland-plugins.packages.${pkgs.stdenv.hostPlatform.system};
-  hypr-plugin-dir = pkgs.symlinkJoin {
-    name = "hyprland-plugins";
-    paths = with hyprPluginPkgs; [
-        inputs.hy3.packages.${pkgs.stdenv.hostPlatform.system}.hy3
-    ];
-  };
-  pkgs-unstable = inputs.hyprland.inputs.nixpkgs.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+let
 in
 {
   imports =
@@ -40,11 +32,8 @@ in
   };
 
   hardware.graphics = {
-    package = pkgs-unstable.mesa;
 
-    # if you also want 32-bit support (e.g for Steam)
     enable32Bit = true;
-    package32 = pkgs-unstable.pkgsi686Linux.mesa;
   };
 
   # Use the systemd-boot EFI boot loader.
@@ -59,8 +48,8 @@ in
 	  '';
   };
 
+
   environment.sessionVariables = {
-    HYPR_PLUGIN_DIR = hypr-plugin-dir;
     NIXOS_OZONE_WL= "1";
     ELECTRON_OZONE_PLATFORM_HINT= "AUTO";
     TSSDK = "${pkgs.typescript}/lib/node_modules/typescript/lib";
@@ -94,36 +83,37 @@ in
   xdg = {
          portal = {
           enable = true;
-          xdgOpenUsePortal = true;
-          config = {
-            common.default = ["gtk"];
-            hyprland.default = ["gtk" "hyprland"];
+          wlr = {
+            enable = true;   
+             settings = {
+              screencast = {
+                chooser_type = "simple";
+                chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -or";
+              };
+            };
           };
-          extraPortals = [
-            pkgs.xdg-desktop-portal-gtk
-          ];
+          extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+          config.common = {
+                default = [ "gtk" ];
+                "org.freedesktop.impl.portal.ScreenCast" = [ "wlr" ];
+                "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+              };
+         };
+        mime = {
+          enable = true;
+          defaultApplications = {
+            "inode/directory" = "thunar.desktop"; # replace with your file explorer
+            "text/html" = "firefox.desktop"; # Replace with your browser
+            "x-scheme-handler/http" = "firefox.desktop";
+            "x-scheme-handler/https" = "firefox.desktop";
+          };
         };
   };
 
-  xdg.mime = {
-      enable = true;
-      defaultApplications = {
-        "inode/directory" = "thunar.desktop"; # replace with your file explorer
-        "text/html" = "firefox.desktop"; # Replace with your browser
-        "x-scheme-handler/http" = "firefox.desktop";
-        "x-scheme-handler/https" = "firefox.desktop";
-      };
-  };
-
-   #hyprland desktop environment
-
-   programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
-    package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
-    portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-  };
+   programs.sway = {
+       enable = true;
+       wrapperFeatures.gtk = true;
+   };
 
    programs.noctalia = {
 
@@ -143,7 +133,6 @@ in
     };
   };
 
-  programs.hyprlock.enable = true;
 
   catppuccin = {
     enable = true;
@@ -187,7 +176,7 @@ in
     layout = "us";
     variant = "";
   };
-
+  services.envfs.enable = true;
   services.onedrive.enable = true;
   services.openssh.enable = true;
   services.udev.extraRules = ''

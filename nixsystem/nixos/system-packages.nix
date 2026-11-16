@@ -66,10 +66,9 @@
             grim # xclip
             slurp # maim
             wl-clipboard
-            hyprland-protocols
             xdg-utils
             #cursors
-            hyprcursor catppuccin-cursors
+            catppuccin-cursors
             # settings gui
             nwg-look pavucontrol easyeffects
             #iruin webcam
@@ -84,7 +83,15 @@
             # terminals
             ghostty
             # discord
-            vesktop
+            (symlinkJoin {
+                name = "vesktop-wrapped";
+                paths = [ vesktop ];
+                buildInputs = [ pkgs.makeWrapper ];
+                postBuild = '' 
+                  wrapProgram $out/bin/vesktop \
+                      --add-flags "--enable-features=UseOzonePlatform --ozone-platform=wayland"
+  '';
+})
     ];
 
     # fonts
@@ -105,5 +112,6 @@
           iosevka
           font-awesome
           corefonts
+          monocraft
     ];
 }

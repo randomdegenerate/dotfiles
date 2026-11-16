@@ -24,6 +24,7 @@ vim.pack.add({
     { src = "https://github.com/xiyaowong/transparent.nvim" },
     { src = "https://github.com/brianhuster/live-preview.nvim" },
     { src = "https://github.com/lervag/vimtex"},
+    { src = "https://github.com/meanderingprogrammer/render-markdown.nvim};
 })
 
 -- THEMES
@@ -48,7 +49,7 @@ require('colorizer').setup()
 vim.g.vimtex_view_method = "zathura"
 
 -- only required if you want custom settings
--- require('render-markdown').setup({})
+require('render-markdown').setup({})
 
 require('luasnip.loaders.from_vscode').load { exclude = {}, }
 

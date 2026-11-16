@@ -23,23 +23,7 @@
         inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    hyprland = {
-        url ="github:hyprwm/Hyprland";
-        inputs.hyprland.follows = "nixpkgs";
-    };
-
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
     catppuccin.url = "github:catppuccin/nix";
-    # hyprland plugins
-    hy3 = {
-      url = "github:outfoxxed/hy3";
-      # or "github:outfoxxed/hy3" to follow the development branch.
-      # (you may encounter issues if you dont do the same for hyprland)
-      inputs.hyprland.follows = "hyprland";
-    };
 
   };
 
