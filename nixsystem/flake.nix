@@ -16,6 +16,7 @@
     # noctalia stuff
     noctalia = {
         url = "github:noctalia-dev/noctalia/cachix";
+        inputs.nixpkgs.follows = "nixpkgs";
     };
 
     noctalia-greeter = {
@@ -23,7 +24,10 @@
         inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    catppuccin.url = "github:catppuccin/nix";
+    catppuccin = {
+        url =   "github:catppuccin/nix";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
 
   };
 

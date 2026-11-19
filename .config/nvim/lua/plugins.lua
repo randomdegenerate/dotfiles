@@ -24,7 +24,7 @@ vim.pack.add({
     { src = "https://github.com/xiyaowong/transparent.nvim" },
     { src = "https://github.com/brianhuster/live-preview.nvim" },
     { src = "https://github.com/lervag/vimtex"},
-    { src = "https://github.com/meanderingprogrammer/render-markdown.nvim};
+    { src = "https://github.com/meanderingprogrammer/render-markdown.nvim"},
 })
 
 -- THEMES

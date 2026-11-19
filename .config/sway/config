@@ -231,8 +231,8 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86MonBrightnessDown exec $ipc brightness-down
     # Special keys to adjust volume via PulseAudio
     # Special keys to control media via playerctl
-    bindsym --locked XF86AudioPlay exec playerctl play-pause
-    bindsym --locked XF86AudioPause exec playerctl play-pause
+    bindsym --locked XF86AudioPlay exec playerctl play-pause -p spotify
+    bindsym --locked XF86AudioPause exec playerctl play-pause -p spotify
     bindsym --locked XF86AudioPrev exec playerctl previous
     bindsym --locked XF86AudioNext exec playerctl next
     bindsym --locked XF86AudioStop exec playerctl stop

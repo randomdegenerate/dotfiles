@@ -62,6 +62,7 @@
 
 
     environment.systemPackages = with pkgs; [
+            wget
             wofi # rofi
             grim # xclip
             slurp # maim

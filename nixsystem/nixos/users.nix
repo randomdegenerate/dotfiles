@@ -64,11 +64,13 @@
             # -----------------------------------
 
             # graphical apps and games
+            droidcam
             inputs.nix-gaming.packages.${pkgs.stdenv.hostPlatform.system}.osu-stable
             osu-lazer-bin
             obsidian
             onlyoffice-desktopeditors
             krita
+            teams-for-linux
             vscodium
             spotify
             planify
