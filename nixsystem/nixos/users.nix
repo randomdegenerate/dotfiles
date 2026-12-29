@@ -1,5 +1,6 @@
 {pkgs, inputs, ... }:
 {
+
   # Users
   users.users.sandil = {
    	isNormalUser = true;
@@ -12,19 +13,20 @@
   users.users.sandil.packages =
         with pkgs;
         [
-            # languages
+            # languages and build tools
+            openjdk25
+            gradle
+            maven_4
             clang
             clang-tools
-            jdk25
             nodejs
-            jdk
             nodejs_24
             lua
             typescript
             zig
             rustc
             cargo
-
+            go
             # python
             uv
             python3
@@ -39,6 +41,9 @@
             lua-language-server
             nixd
             jdt-language-server
+            typescript-language-server
+            pyright
+            gopls
 
             # dev tools
             netcat-gnu
@@ -54,8 +59,8 @@
 
             # dev apps
             ungoogled-chromium
+            librewolf
             mysql-workbench
-            eclipses.eclipse-java
             zed-editor
 
             # remote desktop interface
@@ -69,13 +74,22 @@
             osu-lazer-bin
             obsidian
             onlyoffice-desktopeditors
+            libreoffice
             krita
             teams-for-linux
             vscodium
-            spotify
+            vscode
+            eclipses.eclipse-java
             planify
             helix
             video-trimmer
             prismlauncher
+            (heroic.override {
+              extraPkgs = pkgs': with pkgs'; [
+                gamescope
+                gamemode
+              ];
+            })
+            atlauncher
         ];
 }

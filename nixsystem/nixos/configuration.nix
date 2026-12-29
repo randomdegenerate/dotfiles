@@ -1,4 +1,4 @@
-{ inputs, lib, config, pkgs, ... }:
+{ inputs, config, pkgs, lib, ... }:
 let
 in
 {
@@ -8,18 +8,21 @@ in
       ./system-packages.nix
       ./users.nix
       ./fish.nix
+      ./spicetify.nix
       #./remote.nix
       inputs.noctalia.nixosModules.default
       inputs.noctalia-greeter.nixosModules.default
     ];
     # enable experimentla features for dev stuff
-
   nixpkgs.config = {
       allowUnfree = true;
       problems.handlers = {
              "gtk+".broken = "warn"; # or "ignore"
-      };
-  };
+      }; 
+        permittedInsecurePackages = [
+                "firefox-esr-140-bin-unwrapped-140.17.0esr"
+        ];    
+    };
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -39,7 +42,8 @@ in
   # Use the systemd-boot EFI boot loader.
   # now limine
   boot = {
-	  loader.systemd-boot.enable = true;
+	  loader.systemd-boot.enable = lib.mkForce false;
+      loader.limine.enable = true;
 	  loader.efi.canTouchEfiVariables = true;
 	  kernelModules = [ "v4l2loopback" "uinput" ];
 	  extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
@@ -47,6 +51,10 @@ in
 	    options v4l2loopback exclusive_caps=1 card_label="Virtual Camera"
 	  '';
   };
+
+  programs.nix-ld = {
+      enable = true; 
+      };
 
 
   environment.sessionVariables = {
@@ -78,7 +86,6 @@ in
   time.timeZone = "Europe/Dublin";
   i18n.defaultLocale = "en_US.UTF-8";
   #defualt keymap setting
-  console.keyMap = "us";
   #xdg setup
   xdg = {
          portal = {
@@ -134,12 +141,12 @@ in
   };
 
 
-  catppuccin = {
-    enable = true;
-    accent = "mauve";
-    flavor = "mocha";
-    gtk.icon.enable = true;
-  };
+ # catppuccin = {
+ #   enable = true;
+ #   accent = "mauve";
+ #   flavor = "mocha";
+ #   gtk.icon.enable = true;
+ # };
 
   # power services
   services.tuned.enable = true;
@@ -171,11 +178,15 @@ in
         enableSSHSupport = true;
   };
 
+    
+
   #x11 keyboard specification
   services.xserver.xkb = {
     layout = "us";
     variant = "";
   };
+  console.useXkbConfig = true;
+
   services.envfs.enable = true;
   services.onedrive.enable = true;
   services.openssh.enable = true;

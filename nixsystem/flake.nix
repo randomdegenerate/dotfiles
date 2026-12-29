@@ -9,7 +9,7 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
+    
     #osu stable stuff
     nix-gaming.url = "github:fufexan/nix-gaming";
 
@@ -24,10 +24,11 @@
         inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    catppuccin = {
-        url =   "github:catppuccin/nix";
-        inputs.nixpkgs.follows = "nixpkgs";
-    };
+    #catppuccin = { url =   "github:catppuccin/nix"; inputs.nixpkgs.follows = "nixpkgs";};
+
+ 
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
+    zotero-nix.url = "github:camillemndn/zotero-nix";
 
   };
 
@@ -49,7 +50,7 @@
 
             modules = [
                 ./nixos/configuration.nix
-                inputs.catppuccin.nixosModules.catppuccin
+                    #inputs.catppuccin.nixosModules.catppuccin
             ];
         };
     };

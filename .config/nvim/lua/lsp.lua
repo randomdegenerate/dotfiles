@@ -10,12 +10,21 @@ if lsp_servers then
     end
 end
 
+vim.lsp.config("astro", {
+    init_options = { 
+        typescript = {
+            tsdk = vim.env.TSSDK,
+        },
+    },
+})
+
 -- lsp "required" to live
 vim.lsp.enable({
     "lua_ls",
     "nixd",
     "jdtls",
     "clangd",
+    "ts_ls",
 })
 
 vim.diagnostic.config({
@@ -38,10 +47,3 @@ vim.diagnostic.config({
 })
 
 
-vim.lsp.config("astro", {
-    init_options = {
-        typescript = {
-            tsdk = vim.env.TSSDK,
-        },
-    },
-})

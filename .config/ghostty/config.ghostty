@@ -1,5 +1,5 @@
 theme = shades-of-purple-darker
-background-opacity = 0.8
+background-opacity = 0.95
 
 window-decoration = server
 
@@ -7,5 +7,5 @@ keybind = ctrl+d=new_split:right
 
 font-family = "jetBrainsMono Nerd Font"
 #font-family = "monocraft"
-font-size = 14
+font-size = 18
 

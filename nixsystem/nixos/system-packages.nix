@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 {
+    programs.java = { 
+        enable = true;
+        package = pkgs.openjdk;
+    };
 
     programs.firefox.enable = true;
     programs.steam = {
@@ -10,6 +14,10 @@
     programs.neovim = {
         enable = true;
         defaultEditor = true;
+    };
+    programs.gpu-screen-recorder = {
+        enable = true;
+        ui.enable = true;
     };
 
     programs.git = {
@@ -41,6 +49,7 @@
           obs-gstreamer
           obs-vkcapture
           droidcam-obs
+          obs-tuna
         ];
     };
 
@@ -49,8 +58,7 @@
       enable = true;
     };
 
-    virtualisation.virtualbox.host.enable = true;
-
+    virtualisation.virtualbox.host.enable = false;
     services.mysql = {
         enable = true;
         package = pkgs.mariadb;
@@ -79,20 +87,15 @@
             libsecret psmisc playerctl zenity mpd unzip zip usbutils stow curl
             # misc tui
             cava evtest ani-cli rmpc fastfetch
-            gparted-full
-
+            gparted-full 
+            #zotero
             # terminals
             ghostty
+            alacritty
             # discord
-            (symlinkJoin {
-                name = "vesktop-wrapped";
-                paths = [ vesktop ];
-                buildInputs = [ pkgs.makeWrapper ];
-                postBuild = '' 
-                  wrapProgram $out/bin/vesktop \
-                      --add-flags "--enable-features=UseOzonePlatform --ozone-platform=wayland"
-  '';
-})
+            vesktop
+            # emacs
+            emacs
     ];
 
     # fonts
@@ -115,4 +118,5 @@
           corefonts
           monocraft
     ];
+
 }

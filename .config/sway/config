@@ -1,7 +1,12 @@
 exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
 exec systemctl --user start sway-session.target
 
+# turn on hhkb simulated layout
+# input * xkb_layout "hhkb"
+
+
 exec noctalia
+exec easyeffects
 
 # Default config for sway
 #
@@ -215,7 +220,7 @@ bindsym $mod+r mode "resize"
 #
 # Utilities:
 #
-    default_border pixel 1
+    default_border pixel 3
     default_floating_border pixel 1
 
     # Core binds
